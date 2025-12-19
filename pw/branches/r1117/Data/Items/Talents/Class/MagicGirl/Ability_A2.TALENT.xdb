@@ -31,11 +31,51 @@
 								<condition>
 									<compiledString>FQoAAAABAAAAFAAAAEEyX1BvcnRhbABVi+xqAItFEFBoAAAAAItNDIsRi00Mi4KcAQAA/9AzyTtFEA+VwYrBXcM=</compiledString>
 									<returnType>bool</returnType>
-									<sString>receiver.applA2_Portal(GLOBAL) != pMisc</sString>
+									<sString>receiver.applA2_Portal(GLOBAL) != pMisc &amp;&amp; sender.vMagicGirlA3Form != 1</sString>
 								</condition>
 								<flags>0</flags>
 								<mode>Normal</mode>
 								<targetSelector href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="A96DCD72-740C-4AE2-8FD6-018538751A50">
+									<AreaTargetSelector>
+										<absolutePosition>
+											<x>0</x>
+											<y>0</y>
+										</absolutePosition>
+										<flags>0</flags>
+										<mode>Normal</mode>
+										<range>
+											<compiledString>FRcAAAABAAAAIwAAAFRFQ0hfTG9vazRQb3J0YWxfUmFuZ2UAVYvsi0UMUItNCFFoAAAAAItVEIsCi00Qi1BQ/9Jdww==</compiledString>
+											<returnType>float</returnType>
+											<sString>cTECH_Look4Portal_Range</sString>
+										</range>
+										<targetFilter>268500996</targetFilter>
+										<targetSelector href="" />
+									</AreaTargetSelector>
+								</targetSelector>
+							</ConditionTargetSelector>
+						</targetSelector>
+					</NearestTargetSelector>
+				</targetSelector>
+				<updateTarget>true</updateTarget>
+			</AlternativeTarget>
+		</Item>
+		<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="1E638CE7-D03D-4216-B3C3-4DB361282FC4">
+			<AlternativeTarget>
+				<alternativeActivity href="" />
+				<fromMinimap>false</fromMinimap>
+				<index>1</index>
+				<targetSelector href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="A0941C78-416D-4BA4-A583-4E74B44CBEC4">
+					<NearestTargetSelector>
+						<targetSelector href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="3FDD9A0A-647A-4DF6-A5B5-AE0C5B234BAE">
+							<ConditionTargetSelector>
+								<condition>
+									<compiledString>FQoAAAABAAAAFAAAAEEyX1BvcnRhbABVi+xqAItFEFBoAAAAAItNDIsRi00Mi4KcAQAA/9AzyTtFEA+VwYrBXcM=</compiledString>
+									<returnType>bool</returnType>
+									<sString>receiver.applA2_Portal(GLOBAL) != pMisc &amp;&amp; sender.vMagicGirlA3Form == 1</sString>
+								</condition>
+								<flags>0</flags>
+								<mode>Normal</mode>
+								<targetSelector href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="A96DCD72-740C-4AE2-8FD6-018538751A51">
 									<AreaTargetSelector>
 										<absolutePosition>
 											<x>0</x>
@@ -629,6 +669,153 @@
 										</spell>
 										<spellTarget>ApplicatorTarget</spellTarget>
 										<targetSelector href="/Items/Talents/Class/MagicGirl/SummonPortalA2.TGSL" />
+									</SpellApplicator>
+								</Item>
+							</applicators>
+							<dispatch href="" />
+						</Spell>
+					</Item>
+					<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="3898992F-890E-40E7-93D3-7B580637CC7B">
+						<Spell>
+							<applicators>
+								<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="968FA335-A2A9-4F15-A42C-12502A1F110B">
+									<FlagsApplicator>
+										<applyTarget>AbilityOwner</applyTarget>
+										<behaviorFlags>1</behaviorFlags>
+										<caption>Проигрываем анимацию А2</caption>
+										<consumables />
+										<effect>
+											<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="FD7D6582-E14D-4B17-B807-217F328BBB69">
+												<PlayAnimationEffect>
+													<animGraphNode>ability2</animGraphNode>
+													<deathType>Anim</deathType>
+													<enableCondition href="" />
+													<goToOtherNodeOnStop>true</goToOtherNodeOnStop>
+													<lifeTime>0</lifeTime>
+													<marker></marker>
+													<markerReachTime>0</markerReachTime>
+													<returnAnimGraphNode></returnAnimGraphNode>
+												</PlayAnimationEffect>
+											</Item>
+											<Item href="" />
+										</effect>
+										<enabled>
+											<compiledString></compiledString>
+											<returnType>bool</returnType>
+											<sString>true</sString>
+										</enabled>
+										<flag>1</flag>
+										<formulaName></formulaName>
+										<lifeTime>
+											<compiledString>FQAAAAABAAAABQAAAFWL7NkFCwAAAF3DzczMPg==</compiledString>
+											<returnType>float</returnType>
+											<sString>0.40</sString>
+										</lifeTime>
+										<LoggingEvent>-1</LoggingEvent>
+										<providerName></providerName>
+										<startCondition>
+											<compiledString></compiledString>
+											<returnType>bool</returnType>
+											<sString>true</sString>
+										</startCondition>
+										<talents />
+										<useListAs>ListAsRule</useListAs>
+									</FlagsApplicator>
+								</Item>
+								<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="5F6F16CC-8636-42F2-8156-BA39C5583B0B">
+									<RefreshCooldownApplicator>
+										<allowCdIncrease>true</allowCdIncrease>
+										<applyTarget>AbilityOwner</applyTarget>
+										<caption>добавляем кд</caption>
+										<enabled>
+											<compiledString>FQAAAAAAAAAAVYvsi0UQixCLTRCLgpAAAAD/0A+2wPfYG8CDwAFdww==</compiledString>
+											<returnType>bool</returnType>
+											<sString>!mIsNight</sString>
+										</enabled>
+										<flags>128</flags>
+										<formulaName>AlternativeTargetIndexMana</formulaName>
+										<LoggingEvent>-1</LoggingEvent>
+										<providerName></providerName>
+										<reduceByPercent>false</reduceByPercent>
+										<reductionAmount>
+											<compiledString>FRcAAAADAAAAJgAAAEIAAABYAAAAQmFzZUNEAABBMl9DRF9JbmNyZWFzZQBVi+yD7AyLRQxQi00IUWgAAAAAi1UQiwKLTRCLUFD/0tngi0UMUItNCFFoCAAAAItVEIsCi00Qi1BQ3V34/9LcJWkAAADcTfjZXfTZRfSL5V3DAAAAAAAA8D8=</compiledString>
+											<returnType>float</returnType>
+											<sString>-cBaseCD * (cA2_CD_Increase - 1)</sString>
+										</reductionAmount>
+										<refreshThis>true</refreshThis>
+										<talents>
+											<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" />
+										</talents>
+										<useListAs>ListAsRule</useListAs>
+									</RefreshCooldownApplicator>
+								</Item>
+								<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="A379C862-BF2A-4548-B65A-2FCE42AF6ECB">
+									<SpellApplicator>
+										<applyTarget>AbilityOwner</applyTarget>
+										<caption>телепорт к воротам</caption>
+										<enabled>
+											<compiledString></compiledString>
+											<returnType>bool</returnType>
+											<sString>true</sString>
+										</enabled>
+										<formulaName></formulaName>
+										<LoggingEvent>-1</LoggingEvent>
+										<providerName></providerName>
+										<spell href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="BE87399C-16D8-4D39-8AF5-C398A73C0FBB">
+											<Spell>
+												<applicators>
+													<Item href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="7AF9F44F-E633-4011-9FCD-F81CCEA62BBB">
+														<TeleportApplicator>
+															<appearEffect href="/Effects/General/Blink/_PurpleDust.EFFT" />
+															<applyTarget>AbilityOwner</applyTarget>
+															<caption>teleport</caption>
+															<disappearEffect href="/Effects/General/Blink/_PurpleDust.EFFT" />
+															<enabled>
+																<compiledString></compiledString>
+																<returnType>bool</returnType>
+																<sString>true</sString>
+															</enabled>
+															<formulaName></formulaName>
+															<LoggingEvent>-1</LoggingEvent>
+															<maxDistance>
+																<compiledString></compiledString>
+																<returnType>float</returnType>
+																<sString>0.0f</sString>
+															</maxDistance>
+															<notifyInboundDispatches>true</notifyInboundDispatches>
+															<providerName></providerName>
+															<pushUnits>false</pushUnits>
+															<teleportTarget>
+																<SelectApplicatorTarget>
+																	<selectTarget>AbilityTarget</selectTarget>
+																</SelectApplicatorTarget>
+															</teleportTarget>
+														</TeleportApplicator>
+													</Item>
+												</applicators>
+												<dispatch href="/Items/Talents/Class/MagicGirl/Ability_A2.TALENT" id="E2C6A53D-E6CA-4CE5-9209-9B97E79AB65B">
+													<DispatchImmediate>
+														<alwaysApply>false</alwaysApply>
+														<applyEffect>
+															<Item href="" />
+															<Item href="" />
+														</applyEffect>
+														<applyEffectIgnoreVisibility>false</applyEffectIgnoreVisibility>
+														<applyEffectOrientation>Default</applyEffectOrientation>
+														<applyEffectRandomAnglePoints>0</applyEffectRandomAnglePoints>
+														<dieAfterApply>true</dieAfterApply>
+														<dispatchEffect>
+															<Item href="" />
+															<Item href="" />
+														</dispatchEffect>
+														<flags>1</flags>
+														<instantApply>false</instantApply>
+													</DispatchImmediate>
+												</dispatch>
+											</Spell>
+										</spell>
+										<spellTarget>ApplicatorTarget</spellTarget>
+										<targetSelector href="" />
 									</SpellApplicator>
 								</Item>
 							</applicators>
