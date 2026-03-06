@@ -1,0 +1,63 @@
+# Proposals for Improving Balance in Prime World
+
+Based on a detailed analysis of 65 heroes, their base characteristics, stat growths, and ability scaling (now including fully resolved constants and work descriptions), the following balance issues and proposals have been identified.
+
+## 1. Top Balance Issues
+
+### A. Significant Stat Budget Disparities
+- **Observations**: The `totalStatsBudget` variable continues to show large gaps between newer heroes (5.2) and legacy support/casters (4.4).
+- **Impact**: Heroes like Healer and Dryad are fundamentally limited in their late-game potential regardless of their unique utility.
+- **Problematic Heroes**:
+    - **Weakest**: Healer, Plague Doctor, Dryad (4.4).
+    - **Strongest**: Firefox, Archeress, Inventor, Gunner, Wayfarer (5.2).
+
+### B. Health Distribution vs. Range Advantage
+- **Observations**: Ranged heroes frequently possess base health and growth that rivals melee frontliners.
+- **Example**:
+    - **Night Queen** (Ranged): 1020 Base Life (+30 growth).
+    - **Blade Master** (Melee): 1020 Base Life (+34.5 growth).
+    - **Vampire** (Melee): 1080 Base Life (+30 growth).
+- **Impact**: The safety of being ranged is not sufficiently offset by lower survivability, leading to an oppressive ranged-meta in team fights.
+
+### C. "Defender" Role Stat Inconsistencies
+- **Observations**: The analysis of auto-attack distances and health pools shows that some designated "Defenders" are less durable than high-damage "Fighters".
+- **Example**:
+    - **Mountain Man** (Defender): 984 Life (+36).
+    - **Vampire** (Fighter): 1080 Life (+30).
+- **Impact**: Specialized roles are blurred when generalists outperform specialists in their core function (tanking).
+
+### D. Rigid vs. Flexible Scaling
+- **Observations**: Top-tier heroes rely on `max(sStrength, sIntellect)` or `max(sStamina, sWill)` scaling, ensuring efficiency across multiple build paths.
+- **Impact**: This removes the risk of non-optimal builds and creates "all-rounder" heroes that displace specialized ones.
+
+---
+
+## 2. Proposals for Improving Balance
+
+### Proposal 1: Normalize Stat Budgets
+- **Action**: Normalize the `totalStatsBudget` to a standard of **4.8 to 5.0**.
+- **Target**: Buff Healer/Dryad/Plague Doctor to 4.8. Nerf the 5.2 budget heroes to 5.0.
+
+### Proposal 2: Standardize Ranged Hero Health
+- **Action**: Implement a health-range tradeoff. Ranged heroes with a distance of **14.0** should have a base Life cap of **850** and lower growth (+25-28).
+- **Target**: Night Queen and Firefox should see their base health reduced to reflect their high safety and damage potential.
+
+### Proposal 3: Enhance Mitigation Scaling for Defenders
+- **Action**: Ensure Defenders scale significantly better with Stamina and Will than non-Defenders.
+- **Target**: Mountain Man and Highlander should have their mitigation formulas (e.g., A0/A1) use higher multipliers for defensive stats to reward pure tank builds.
+
+### Proposal 4: Specialize Hero Scaling
+- **Action**: Convert `max(...)` scaling to a single primary stat for heroes intended for specific archetypes.
+- **Example**: Naga (Blade Master) A2 (Poison) should scale with only one of its current stats to enforce a choice between damage and utility.
+
+### Proposal 5: Resolve "Zero Budget" Anomalies
+- **Action**: Audit heroes with 0 budget (Berserker, Shaman, Bomber) to ensure they are balanced against the new 4.8-5.0 standard.
+
+---
+
+## 3. Evaluated Effectiveness by Role
+- **Fighters/Assassins**: Currently dominant due to high health pools and flexible scaling.
+- **Casters/Support**: Undervalued and statistically disadvantaged.
+- **Marksmen**: High damage output combined with excessive survivability makes them too safe.
+
+Implementing these structural changes will lead to a more balanced and strategically deep competitive environment.
